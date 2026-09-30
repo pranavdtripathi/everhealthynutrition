@@ -1,0 +1,471 @@
+/* ============================================
+   MOTION & 3D — premium scroll choreography
+   ============================================ */
+
+/* Page-level — note: perspective on .page used to break sticky pinning, so applied per-element via .collage-3d / .scene-3d / .stack-3d-pin */
+
+/* ---------- Reveal-on-scroll primitives ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, filter;
+  filter: blur(8px);
+}
+[data-reveal="fade"]    { transform: translateY(0); }
+[data-reveal="rise"]    { transform: translateY(60px); }
+[data-reveal="rise-lg"] { transform: translateY(120px); }
+[data-reveal="left"]    { transform: translateX(-80px); }
+[data-reveal="right"]   { transform: translateX(80px); }
+[data-reveal="scale"]   { transform: scale(0.92); }
+[data-reveal="tilt"]    { transform: perspective(1400px) rotateX(22deg) translateY(80px); transform-origin: 50% 100%; }
+[data-reveal="tilt-l"]  { transform: perspective(1400px) rotateY(-18deg) translateX(-60px); transform-origin: 100% 50%; }
+[data-reveal="tilt-r"]  { transform: perspective(1400px) rotateY(18deg) translateX(60px); transform-origin: 0% 50%; }
+[data-reveal="zoom"]    { transform: scale(1.08); filter: blur(14px); }
+
+[data-reveal].in {
+  opacity: 1;
+  transform: translateY(0) translateX(0) scale(1) rotateX(0) rotateY(0);
+  filter: blur(0);
+}
+
+/* Stagger via inline --d  (delay seconds * 1) */
+[data-reveal] { transition-delay: var(--d, 0ms); }
+
+/* Words split for headline reveal */
+.h-display .word, .h-anim .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.6em) rotateX(-40deg);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  filter: blur(10px);
+  will-change: transform, opacity, filter;
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.h-display.in .word, .h-anim.in .word {
+  opacity: 1;
+  transform: translateY(0) rotateX(0);
+  filter: blur(0);
+}
+
+/* ---------- Parallax: data-parallax="0.2" ---------- */
+[data-parallax] { will-change: transform; transition: transform 80ms linear; }
+
+/* ---------- 3D card hover ---------- */
+.tilt-3d {
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 400ms ease;
+  will-change: transform;
+}
+.tilt-3d > * { transform: translateZ(20px); }
+.tilt-3d:hover { box-shadow: 0 40px 80px rgba(15,26,20,0.18); }
+
+/* ---------- Sticky / pinned section magic ---------- */
+.pin-stage {
+  position: relative;
+}
+.pin-track {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* ---------- Backdrop blur navigation ---------- */
+.nav.glass {
+  background: rgba(250,247,241,0.65);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  border-bottom: 1px solid rgba(15,26,20,0.06);
+  transition: background 400ms ease, backdrop-filter 400ms ease, border-color 400ms ease;
+}
+.nav.glass.on-dark {
+  background: rgba(15,26,20,0.45);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav.glass.on-dark a, .nav.glass.on-dark .nav-cta { color: var(--bg); }
+
+/* ---------- Frosted blobs / orbs ---------- */
+.orb {
+  position: absolute !important;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: 0;
+}
+.orb.clay { background: radial-gradient(circle at 30% 30%, var(--clay-2), transparent 70%); }
+.orb.forest { background: radial-gradient(circle at 30% 30%, var(--forest-2), transparent 70%); }
+.orb.sand { background: radial-gradient(circle at 30% 30%, var(--sand), transparent 70%); }
+.orb.berry { background: radial-gradient(circle at 30% 30%, var(--berry), transparent 70%); }
+.dark .orb { mix-blend-mode: screen; opacity: 0.4; }
+
+/* ---------- Marquee ---------- */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 0;
+  font-family: var(--serif);
+  font-size: clamp(40px, 6vw, 84px);
+  font-style: italic;
+  font-weight: 300;
+  background: var(--bg);
+}
+.marquee.dark {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: rgba(255,255,255,0.08);
+}
+.marquee-track {
+  display: inline-block;
+  animation: marquee 38s linear infinite;
+}
+.marquee-track > span { padding: 0 1.2ch; }
+.marquee-track > span > em {
+  color: var(--clay);
+  font-style: italic;
+  display: inline-block;
+  margin: 0 0.4ch;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ---------- Dot pattern background ---------- */
+.dot-grid {
+  background-image: radial-gradient(rgba(15,26,20,0.10) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ---------- Smoothed body scroll ---------- */
+html { scroll-behavior: smooth; }
+
+/* ---------- Loading-shimmer skeleton (for placeholders) ---------- */
+.shimmer {
+  background: linear-gradient(110deg, var(--bg-2) 30%, var(--bg) 50%, var(--bg-2) 70%);
+  background-size: 220% 100%;
+  animation: shimmer 2.4s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: 100% 50%; }
+  100% { background-position: -100% 50%; }
+}
+
+/* ---------- Floating glow under hero ---------- */
+.glow-base {
+  position: absolute;
+  inset: auto 0 -20% 0;
+  height: 60%;
+  background: radial-gradient(60% 60% at 50% 50%, rgba(196,84,30,0.20), transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Cursor accent (subtle) ---------- */
+.cursor-trail {
+  position: fixed;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--clay);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 999;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition: transform 200ms ease, opacity 200ms ease;
+  opacity: 0.6;
+  filter: blur(2px);
+}
+
+/* ---------- Reduce-motion respect ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], .h-display .word, .h-anim .word { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+  .marquee-track { animation: none !important; }
+}
+
+/* ---------- Hero photo collage 3D depth ---------- */
+.collage-3d {
+  transform-style: preserve-3d;
+  perspective: 1400px;
+}
+.collage-3d > * { transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ---------- Section fade-in floor (when above-the-fold) ---------- */
+.section { position: relative; }
+.section.has-orbs > .orb { z-index: 0; }
+.section > * { position: relative; z-index: 1; }
+
+/* ---------- Numeric counter ---------- */
+.counter { font-variant-numeric: tabular-nums; }
+
+/* ---------- Subtle hover scale on cards (ON TOP OF base card) ---------- */
+.card.lift {
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 500ms ease;
+}
+.card.lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(15,26,20,0.14);
+}
+
+/* ---------- Image zoom on parent hover ---------- */
+.img-zoom { overflow: hidden; }
+.img-zoom .photo { transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.img-zoom:hover .photo { transform: scale(1.06); }
+
+/* ============================================
+   ADVANCED 3D SCROLL — driven by data-scroll-3d
+   ============================================ */
+[data-scroll-3d] {
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
+  transition: none; /* JS-driven */
+}
+
+.scene-3d {
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+
+/* Pinned hero stack (cards rotate in 3D as you scroll) */
+.stack-3d {
+  position: relative;
+  height: 220vh; /* tall track for scroll */
+}
+.stack-3d-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  perspective: 1600px;
+  overflow: hidden;
+}
+.stack-3d-pin .stack-card {
+  position: absolute;
+  width: 360px;
+  aspect-ratio: 3/4;
+  border-radius: 22px;
+  transform-style: preserve-3d;
+  box-shadow: 0 30px 80px rgba(15,26,20,0.25);
+  will-change: transform, opacity, filter;
+  overflow: hidden;
+}
+
+/* Horizontal scroll-locked pin */
+.h-track {
+  position: relative;
+  height: 240vh;
+}
+.h-track-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.h-track-rail {
+  display: flex;
+  gap: 40px;
+  padding: 0 8vw;
+  will-change: transform;
+}
+
+/* Floating chip / card depth */
+.depth-card {
+  transform-style: preserve-3d;
+  transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Scroll-driven rotation/scale layer for hero collage */
+.collage-deep {
+  transform-style: preserve-3d;
+  perspective: 2200px;
+  perspective-origin: 50% 30%;
+}
+.collage-deep > * {
+  will-change: transform;
+}
+
+/* Big number scroll counter */
+.bignum {
+  font-family: var(--serif);
+  font-size: clamp(140px, 22vw, 320px);
+  line-height: 0.85;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--clay);
+  display: inline-block;
+}
+.bignum.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+  text-stroke: 1.5px var(--ink);
+}
+
+/* Underline draw on hover/in-view */
+.draw-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  transition: background-size 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+  padding-bottom: 4px;
+}
+.draw-line.in, [data-reveal].in .draw-line { background-size: 100% 2px; }
+
+/* Diagonal split section */
+.split-band {
+  position: relative;
+  background: var(--ink);
+  color: var(--bg);
+  overflow: hidden;
+}
+.split-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 0 50%, var(--clay) 50% 50.5%, transparent 50.5%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Body biomarker constellation */
+.constellation {
+  position: relative;
+  aspect-ratio: 1/1;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.constellation .cnode {
+  position: absolute;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--clay);
+  box-shadow: 0 0 0 6px rgba(196,84,30,0.18), 0 0 30px rgba(196,84,30,0.5);
+  transform: scale(0);
+  transition: transform 800ms cubic-bezier(0.16,1,0.3,1);
+}
+[data-reveal].in .constellation .cnode { transform: scale(1); }
+.constellation .cnode:nth-child(1) { transition-delay: 100ms; }
+.constellation .cnode:nth-child(2) { transition-delay: 200ms; }
+.constellation .cnode:nth-child(3) { transition-delay: 300ms; }
+.constellation .cnode:nth-child(4) { transition-delay: 400ms; }
+.constellation .cnode:nth-child(5) { transition-delay: 500ms; }
+.constellation .cnode:nth-child(6) { transition-delay: 600ms; }
+.constellation .cnode:nth-child(7) { transition-delay: 700ms; }
+.constellation .cnode:nth-child(8) { transition-delay: 800ms; }
+
+/* Floating side label that follows scroll */
+.scroll-label {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Step ladder */
+.ladder {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.ladder .rung {
+  display: grid;
+  grid-template-columns: 80px 1fr 1.4fr 120px;
+  gap: 32px;
+  align-items: center;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding 600ms cubic-bezier(0.16,1,0.3,1), background 400ms;
+}
+.ladder .rung:hover { padding-left: 24px; padding-right: 24px; background: var(--bg-2); }
+.ladder .rung .rk { font-family: var(--mono); color: var(--muted); font-size: 13px; }
+.ladder .rung .rt { font-family: var(--serif); font-size: 32px; line-height: 1.1; }
+.ladder .rung .rd { color: var(--ink-soft); font-size: 15px; }
+.ladder .rung .ra { font-family: var(--mono); font-size: 12px; letter-spacing: 0.15em; color: var(--clay); text-align: right; }
+
+/* Map-style world dot grid */
+.worldgrid {
+  position: relative;
+  height: 360px;
+  background:
+    radial-gradient(rgba(15,26,20,0.18) 1.5px, transparent 1.5px) 0 0 / 18px 18px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--bg-2);
+}
+.worldgrid .pin {
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--clay);
+  box-shadow: 0 0 0 4px rgba(196,84,30,0.2);
+  transform: translate(-50%, -50%);
+}
+.worldgrid .pin::after {
+  content: '';
+  position: absolute; inset: -8px;
+  border: 2px solid var(--clay);
+  border-radius: 50%;
+  animation: pulse-pin 2.4s ease-out infinite;
+}
+@keyframes pulse-pin {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* FAQ disclosure */
+.faq { border-top: 1px solid var(--line); }
+.faq .qrow {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 24px;
+  align-items: start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.faq .qrow .qn { font-family: var(--mono); color: var(--muted); font-size: 13px; }
+.faq .qrow .qq { font-family: var(--serif); font-size: 26px; line-height: 1.2; }
+.faq .qrow .qa { color: var(--ink-soft); margin-top: 12px; font-size: 16px; max-height: 0; overflow: hidden; transition: max-height 600ms ease, margin-top 600ms ease; }
+.faq .qrow.open .qa { max-height: 240px; margin-top: 14px; }
+.faq .qrow .qx {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid; place-items: center;
+  font-family: var(--serif); font-size: 22px;
+  transition: transform 400ms ease, background 300ms;
+}
+.faq .qrow.open .qx { background: var(--ink); color: var(--bg); transform: rotate(45deg); }
+
+/* ---------- Scroll progress bar ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--clay);
+  z-index: 100;
+  transition: width 60ms linear;
+  box-shadow: 0 0 10px rgba(196,84,30,0.4);
+}

@@ -3,172 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book a Call — EverHealthy Nutrition Academy</title>
-<meta name="description" content="Book a free 20-minute discovery call about our certifications, or a ₹1,000 diet consultation with our clinical healing team.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231f3b2c'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' fill='%23faf7f1' text-anchor='middle'%3Ee%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b1f19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f3a2e'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' fill='%23f6f4ef' text-anchor='middle'%3Ee%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<title>Book a Call &amp; Contact | EverHealthy Nutrition Academy</title>
+<meta name="description" content="Book a free 20-minute program guidance call, or a ₹1,000 personalised nutrition planning session.">
 </head>
 <body data-page="book">
 <a class="skip-link" href="#main">Skip to content</a>
 <header id="site-header" class="site-header"></header>
-
 <main id="main">
 
-  <section class="section" style="padding-bottom:clamp(30px,4vw,48px)" data-screen-label="Book hero">
-    <div class="wrap">
-      <div class="eyebrow" data-reveal>Book with us</div>
-      <h1 data-reveal style="margin:20px 0 20px;max-width:16ch;--d:80ms">Two ways to <span class="italic" style="color:var(--clay)">begin.</span></h1>
-      <p class="lede" data-reveal style="--d:160ms">Studying with us starts with a free discovery call. Healing with us starts with a diet consultation. Pick your track below.</p>
-      <div class="tabs-bar" data-reveal style="margin-top:24px;--d:220ms" id="book-tabs">
-        <button class="tab-btn active" data-book="discovery">Discovery call · Free</button>
-        <button class="tab-btn" data-book="consultation">Diet consultation · ₹1,000</button>
-      </div>
-    </div>
-  </section>
+<section class="page-hero" data-screen-label="Book hero" style="padding-bottom:clamp(32px,4vw,48px)">
+<div class="wrap">
+<nav class="crumb" data-reveal="fade"><a href="index.html">Home</a><span class="sep">/</span><span>Book &amp; contact</span></nav>
+<div class="eyebrow" data-reveal>Book with us</div>
+<div class="ph-lead">
+<h1 data-split>Two ways to <span class="italic">begin.</span></h1>
+<div data-reveal style="--d:300ms"><p class="lede">Learning with us starts with a free program guidance call. Personalised nutrition support starts with an initial nutrition session. Pick your track below.</p></div>
+</div>
+<div class="tabs-bar" style="margin-top:36px" data-reveal id="book-tabs">
+<button class="tab-btn active" data-book="discovery">Program guidance call · Free</button>
+<button class="tab-btn" data-book="consultation">Nutrition planning session · ₹1,000</button>
+</div>
+</div>
+</section>
 
-  <!-- DISCOVERY -->
-  <section class="section cream" id="discovery" data-book-panel="discovery" data-screen-label="Discovery form">
-    <div class="wrap split" style="align-items:start">
-      <div data-reveal>
-        <div class="eyebrow">For future practitioners</div>
-        <h2 style="margin:16px 0 16px">The 20-minute discovery call.</h2>
-        <p class="lede" style="margin-bottom:20px">An admissions mentor reviews your background and goals, then recommends a starting point on the certification arc — honestly, including "not yet" if that's the truth.</p>
-        <ul class="checks">
-          <li>Free, no obligation — video or phone</li>
-          <li>Get a personal course recommendation</li>
-          <li>EMI &amp; cohort dates for your shortlist</li>
-          <li>Ask anything — exams, workload, career paths</li>
-        </ul>
-        <div class="card" style="margin-top:22px;flex-direction:row;align-items:center;gap:16px">
-          <div class="ph r11" style="width:56px;border-radius:50%;flex-shrink:0"><img data-timg="0" alt="Alumni portrait"></div>
-          <p style="margin:0;font-size:13.5px;font-style:italic">"The discovery call told me to start with Blood Chemistry, not the full diploma — exactly right for my background." <span class="kicker" style="font-style:normal">— Dr. Priya Menon</span></p>
-        </div>
-      </div>
-      <form class="card" data-form data-reveal style="padding:clamp(22px,3vw,32px);--d:120ms">
-        <div class="form-fields form-grid">
-          <div class="field"><label for="d-name">Full name</label><input id="d-name" name="name" required placeholder="Your name"></div>
-          <div class="field"><label for="d-phone">Phone / WhatsApp</label><input id="d-phone" name="phone" type="tel" required placeholder="+91"></div>
-          <div class="field span2"><label for="d-email">Email</label><input id="d-email" name="email" type="email" required placeholder="you@example.com"></div>
-          <div class="field"><label for="d-bg">Your background</label>
-            <select id="d-bg" name="background" required>
-              <option value="">Select…</option>
-              <option>Nutritionist / Dietician</option>
-              <option>Doctor / Physician</option>
-              <option>Allied health professional</option>
-              <option>Fitness / wellness coach</option>
-              <option>Career switcher — science background</option>
-              <option>Career switcher — no science background</option>
-            </select>
-          </div>
-          <div class="field"><label for="d-course">Interested in</label>
-            <select id="d-course" name="course">
-              <option>Not sure — recommend for me</option>
-              <option>Functional Nutrition Foundations</option>
-              <option>Blood Chemistry Analysis</option>
-              <option>Applied program (AFNCP)</option>
-              <option>Advanced program (CAFNP)</option>
-              <option>Gut Health Certification</option>
-              <option>Metabolic &amp; Hormone Certification</option>
-              <option>A Mastery program</option>
-              <option>A Specialisation</option>
-            </select>
-          </div>
-          <div class="field span2"><label for="d-goal">What are you hoping to build? <span style="text-transform:none;letter-spacing:0;color:var(--muted)">(optional)</span></label><textarea id="d-goal" name="goal" placeholder="e.g. I run a diet clinic and want to add functional bloodwork…"></textarea></div>
-          <div class="span2"><button class="btn primary lg" type="submit" style="width:100%">Request my discovery call →</button></div>
-          <p class="kicker span2" style="margin:0">We reply within one working day. Demo form — submissions aren't stored yet.</p>
-        </div>
-        <div class="form-ok">
-          <div class="ok-ico">✓</div>
-          <h4>Request received</h4>
-          <p style="font-size:14.5px">An admissions mentor will reach out within one working day to schedule your call.</p>
-        </div>
-      </form>
-    </div>
-  </section>
+<section class="section cream" id="discovery" data-book-panel="discovery" data-screen-label="Discovery form" style="padding-top:clamp(56px,7vw,96px)">
+<div class="wrap split top">
+<div style="position:sticky;top:130px">
+<div class="eyebrow" data-reveal>For learners</div>
+<h2 style="margin:18px 0 18px" data-split>The 20-minute program <span class="italic" style="color:var(--clay)">guidance call.</span></h2>
+<p class="lede" style="margin-bottom:28px" data-reveal>A short informational call to help you select a program suited to your educational background and learning goals, including "not yet" if that's the honest answer.</p>
+<ul class="checks" data-stagger>
+<li>Free, no obligation, video or phone</li>
+<li>Get a program recommendation for your background</li>
+<li>EMI options &amp; start dates for your shortlist</li>
+<li>Ask anything, assessments, workload, eligibility</li>
+</ul>
+</div>
+<form class="form-card" data-form="guidance-call" data-reveal style="--d:120ms">
+<div class="form-fields form-grid">
+<div class="field"><label for="d-name">Full name</label><input id="d-name" name="name" required autocomplete="name" placeholder="Your name"></div>
+<div class="field"><label for="d-phone">Phone / WhatsApp</label><input id="d-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91"></div>
+<div class="field span2"><label for="d-email">Email</label><input id="d-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label for="d-bg">Your background</label>
+<select id="d-bg" name="background" required><option value="">Select…</option><option>Nutritionist / Dietician</option><option>Doctor / Physician</option><option>Allied health professional</option><option>Fitness / wellness coach</option><option>Career switcher, science background</option><option>Career switcher, no science background</option></select></div>
+<div class="field"><label for="d-course">Interested in</label>
+<select id="d-course" name="course"><option>Not sure, recommend for me</option><option>Functional Nutrition Foundations</option><option>Blood Markers in Nutrition Education (ACBENC)</option><option>Applied Functional &amp; Systems Nutrition (CAFSN)</option><option>Systems Biology &amp; Functional Nutrition (ACSBFN)</option><option>Gut Ecology &amp; Nutrition (ACGEN)</option><option>Functional Obesity &amp; Metabolic Health (ACFOMH)</option><option>An advanced masterclass</option><option>A focused learning program</option></select></div>
+<div class="field span2"><label for="d-goal">What are you hoping to build? <span style="color:var(--muted);font-weight:400">(optional)</span></label><textarea id="d-goal" name="goal" placeholder="e.g. I'm a practising nutritionist and want structured blood-marker education…"></textarea></div>
+<label class="span2" style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-soft)"><input type="checkbox" required style="margin-top:3px;accent-color:var(--clay)"> I agree to be contacted about my enquiry and have read the <a href="privacy.html">Privacy Policy</a>.</label>
+<div class="span2"><button class="btn primary lg" type="submit" style="width:100%">Request my guidance call <span class="arr">→</span></button></div>
+<p class="kicker span2" style="margin:0">We reply within one working day.</p>
+</div>
+<div class="form-ok"><div class="ok-ico">✓</div><h3>Request received</h3><p style="font-size:15px;margin-top:10px">Our academy team will reach out within one working day to schedule your call.</p></div>
+</form>
+</div>
+</section>
 
-  <!-- CONSULTATION -->
-  <section class="section cream" id="consultation" data-book-panel="consultation" hidden data-screen-label="Consultation form">
-    <div class="wrap split" style="align-items:start">
-      <div data-reveal>
-        <div class="eyebrow">For patients</div>
-        <h2 style="margin:16px 0 16px">Diet consultation with the healing team.</h2>
-        <p class="lede" style="margin-bottom:20px">A 45-minute initial consultation with our clinical nutrition team — history, reports review and a first plan. If a 3-month healing program fits, we'll propose one; if not, we'll say so.</p>
-        <ul class="checks">
-          <li>₹1,000 initial consultation · 45 minutes</li>
-          <li>Bring recent blood reports if you have them</li>
-          <li>Nutrition, yoga, breathwork &amp; energy practices</li>
-          <li>3-month programs across 12 condition areas</li>
-        </ul>
-        <div class="disclaimer" style="margin-top:22px">
-          <div class="ico">!</div>
-          <div>Our programs complement medical care — they never replace it. Keep your treating physicians involved; medication changes are theirs to make.</div>
-        </div>
-      </div>
-      <form class="card" data-form data-reveal style="padding:clamp(22px,3vw,32px);--d:120ms">
-        <div class="form-fields form-grid">
-          <div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" required placeholder="Your name"></div>
-          <div class="field"><label for="c-phone">Phone / WhatsApp</label><input id="c-phone" name="phone" type="tel" required placeholder="+91"></div>
-          <div class="field span2"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required placeholder="you@example.com"></div>
-          <div class="field span2"><label for="c-cond">Primary concern</label>
-            <select id="c-cond" name="condition" required>
-              <option value="">Select…</option>
-              <option>Diabetes / blood sugar</option>
-              <option>Thyroid</option>
-              <option>Gut / digestion (IBS, bloating…)</option>
-              <option>Weight management</option>
-              <option>Hormonal / gynaec (PCOS, menopause…)</option>
-              <option>Autoimmune / inflammation</option>
-              <option>Skin / hair</option>
-              <option>Child's nutrition</option>
-              <option>Something else</option>
-            </select>
-          </div>
-          <div class="field span2"><label for="c-notes">Tell us briefly what's going on <span style="text-transform:none;letter-spacing:0;color:var(--muted)">(optional)</span></label><textarea id="c-notes" name="notes" placeholder="Symptoms, how long, what you've tried…"></textarea></div>
-          <div class="span2"><button class="btn primary lg" type="submit" style="width:100%">Request consultation — ₹1,000 →</button></div>
-          <p class="kicker span2" style="margin:0">Payment link is shared after scheduling. Demo form — submissions aren't stored yet.</p>
-        </div>
-        <div class="form-ok">
-          <div class="ok-ico">✓</div>
-          <h4>Request received</h4>
-          <p style="font-size:14.5px">Our clinical coordinator will call to schedule your consultation and share the payment link.</p>
-        </div>
-      </form>
-    </div>
-  </section>
+<section class="section cream" id="consultation" data-book-panel="consultation" hidden data-screen-label="Consultation form" style="padding-top:clamp(56px,7vw,96px)">
+<div class="wrap split top">
+<div style="position:sticky;top:130px">
+<div class="eyebrow">Personalised nutrition support</div>
+<h2 style="margin:18px 0 18px">Build a personalised food and lifestyle <span class="italic" style="color:var(--clay)">plan with us.</span></h2>
+<p class="lede" style="margin-bottom:28px">Receive an individual nutrition assessment, personalised meal-planning guidance and practical lifestyle support based on your food preferences, routine and general wellness goals.</p>
+<ul class="checks"><li>Initial nutrition session · ₹1,000</li><li>Individual nutrition assessment</li><li>Personalised meal-planning guidance</li><li>Practical lifestyle support around your routine</li></ul>
+<div class="disclaimer" style="margin-top:28px"><div class="ico"></div><div>Nutrition planning sessions offer general wellness guidance and do not replace medical care, diagnosis or treatment. If you have a medical condition or take medication, please keep your treating doctor involved.</div></div>
+</div>
+<form class="form-card" data-form="nutrition-session">
+<div class="form-fields form-grid">
+<div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" required autocomplete="name" placeholder="Your name"></div>
+<div class="field"><label for="c-phone">Phone / WhatsApp</label><input id="c-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91"></div>
+<div class="field span2"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+<div class="field span2"><label for="c-cond">Main wellness goal</label>
+<select id="c-cond" name="goal" required><option value="">Select…</option><option>Balanced everyday eating</option><option>Digestive comfort</option><option>Weight &amp; body composition goals</option><option>Energy &amp; routine</option><option>Women's life-stage nutrition</option><option>Child's nutrition</option><option>Sports &amp; activity nutrition</option><option>Something else</option></select></div>
+<div class="field span2"><label for="c-notes">Tell us about your routine and goals <span style="color:var(--muted);font-weight:400">(optional)</span></label><textarea id="c-notes" name="notes" placeholder="Food preferences, daily routine, what you'd like to change…"></textarea></div>
+<label class="span2" style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-soft)"><input type="checkbox" required style="margin-top:3px;accent-color:var(--clay)"> I agree to be contacted about my enquiry and have read the <a href="privacy.html">Privacy Policy</a>.</label>
+<div class="span2"><button class="btn primary lg" type="submit" style="width:100%">Book a nutrition planning session, ₹1,000 <span class="arr">→</span></button></div>
+<p class="kicker span2" style="margin:0">Payment link is shared after scheduling.</p>
+</div>
+<div class="form-ok"><div class="ok-ico">✓</div><h3>Request received</h3><p style="font-size:15px;margin-top:10px">Our team will call to schedule your session and share the payment link.</p></div>
+</form>
+</div>
+</section>
 
-  <!-- CONTACT STRIP -->
-  <section class="section" data-screen-label="Contact strip">
-    <div class="wrap grid g3">
-      <div class="card" data-reveal><div class="eyebrow">Email</div><h4 style="margin-top:10px"><a href="mailto:hello@everhealthy.academy" style="color:var(--ink)">hello@everhealthy.academy</a></h4><p style="font-size:13.5px;margin:0">Replies within one working day.</p></div>
-      <div class="card" data-reveal style="--d:100ms"><div class="eyebrow">WhatsApp</div><h4 style="margin-top:10px">+91 98XXX XXXXX</h4><p style="font-size:13.5px;margin:0">Mon–Sat, 10:00–18:00 IST.</p></div>
-      <div class="card" data-reveal style="--d:200ms"><div class="eyebrow">Cohorts</div><h4 style="margin-top:10px">Next intake: August 2026</h4><p style="font-size:13.5px;margin:0">Seats are limited per cohort for mentor time.</p></div>
-    </div>
-  </section>
+<section class="section" id="contact" data-screen-label="Contact">
+<div class="wrap">
+<div class="sec-head"><div><div class="eyebrow" data-reveal>Contact</div><h2 data-split>Prefer to reach us directly?</h2></div></div>
+<div class="grid g3" data-stagger>
+<div class="contact-card"><div class="kicker">Email</div><h4><a id="c-mail" href="mailto:hello@everhealthynutrition.com">hello@everhealthynutrition.com</a></h4><p style="font-size:14px;margin:0">Replies within one working day.</p></div>
+<div class="contact-card"><div class="kicker">WhatsApp</div><h4><a id="c-wa" href="https://wa.me/919346545146" target="_blank" rel="noopener">+91 93465 45146</a></h4><p style="font-size:14px;margin:0">Mon–Sat, 10:00–18:00 IST.</p></div>
+<div class="contact-card" style="background:var(--forest);border-color:transparent"><div class="kicker" style="color:rgba(255,255,255,.6)">Enrolment</div><h4 style="color:#fff">Next cohorts: <span id="c-cohort">October 2026</span></h4><p style="font-size:14px;margin:0;color:rgba(255,255,255,.72)">Places are limited per cohort to protect mentor time.</p></div>
+</div>
+</div>
+</section>
 
 </main>
-
 <footer id="site-footer" class="site-footer"></footer>
-
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
 <script>
 (function () {
-  document.querySelectorAll("[data-timg]").forEach(el => { el.src = EH.testimonials[+el.dataset.timg].img; });
-
+  const C = window.EH_CONFIG;
+  document.getElementById("c-mail").textContent = C.email; document.getElementById("c-mail").href = "mailto:" + C.email;
+  document.getElementById("c-wa").textContent = C.whatsapp; document.getElementById("c-wa").href = C.whatsappUrl;
+  document.getElementById("c-cohort").textContent = C.cohort;
   const tabs = document.getElementById("book-tabs");
   function show(which) {
     document.querySelectorAll("[data-book-panel]").forEach(p => { p.hidden = p.dataset.bookPanel !== which; });
     tabs.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.book === which));
   }
-  tabs.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-book]");
-    if (btn) show(btn.dataset.book);
-  });
+  tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-book]"); if (b) show(b.dataset.book); });
   if (location.hash === "#consultation") show("consultation");
-  window.addEventListener("hashchange", () => { if (location.hash === "#consultation") show("consultation"); });
+  window.addEventListener("hashchange", () => { if (location.hash === "#consultation") show("consultation"); if (location.hash === "#discovery") show("discovery"); });
 })();
 </script>
 </body>

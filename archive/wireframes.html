@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EverHealthy — Wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="page-home.jsx"></script>
+<script type="text/babel" src="page-inner.jsx"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState: useStateApp, useEffect: useEffectApp } = React;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "layout": "stacked",
+  "accent": "#ff5a1f",
+  "annotations": true,
+  "density": "loose"
+}/*EDITMODE-END*/;
+
+const TABS = [
+  { id: "home",     name: "Homepage (4)",  group: "home" },
+  { id: "courses",  name: "Courses Index", group: "page" },
+  { id: "course",   name: "Course Detail", group: "page" },
+  { id: "mastery",  name: "Mastery Hub",   group: "page" },
+  { id: "condition",name: "Condition Page",group: "page" },
+  { id: "about",    name: "About",         group: "page" },
+  { id: "blog",     name: "Blog",          group: "page" },
+];
+
+function App() {
+  const [tab, setTab] = useStateApp("home");
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  useEffectApp(() => {
+    document.documentElement.style.setProperty('--accent', tweaks.accent);
+  }, [tweaks.accent]);
+
+  useEffectApp(() => {
+    document.body.classList.toggle('hide-annot', !tweaks.annotations);
+  }, [tweaks.annotations]);
+
+  useEffectApp(() => {
+    document.body.classList.toggle('density-tight', tweaks.density === 'tight');
+  }, [tweaks.density]);
+
+  return (
+    <div className="app">
+      <div className="toolbar">
+        <div className="brand">
+          <div className="brand-mark">e</div>
+          EverHealthy <span style={{ fontSize: 16, color: 'var(--muted)' }}>— wireframes</span>
+        </div>
+        <span className="label">PAGE</span>
+        <div className="tabs">
+          {TABS.map(t => (
+            <button key={t.id} className={`tab ${tab === t.id ? 'active' : ''}`} onClick={() => setTab(t.id)}>{t.name}</button>
+          ))}
+        </div>
+        <span className="spacer"></span>
+        <span className="meta">LO-FI · NOT FINAL · v0.1</span>
+      </div>
+
+      <div className="canvas">
+        {tab === "home" && <HomePageView layout={tweaks.layout} />}
+        {tab === "courses" && <Solo><CoursesIndex /></Solo>}
+        {tab === "course" && <Solo><CourseDetail /></Solo>}
+        {tab === "mastery" && <Solo><MasteryHub /></Solo>}
+        {tab === "condition" && <Solo><ConditionPage /></Solo>}
+        {tab === "about" && <Solo><AboutPage /></Solo>}
+        {tab === "blog" && <Solo><BlogIndex /></Solo>}
+      </div>
+
+      <TweaksPanel title="Tweaks">
+        <TweakSection title="View">
+          <TweakRadio label="Homepage layout" value={tweaks.layout}
+            options={[{label: "Stacked", value: "stacked"}, {label: "Side-by-side", value: "grid"}]}
+            onChange={v => setTweak('layout', v)} />
+          <TweakRadio label="Density" value={tweaks.density}
+            options={[{label: "Loose", value: "loose"}, {label: "Tight", value: "tight"}]}
+            onChange={v => setTweak('density', v)} />
+        </TweakSection>
+        <TweakSection title="Style">
+          <TweakColor label="Accent color" value={tweaks.accent} onChange={v => setTweak('accent', v)} />
+          <TweakToggle label="Show annotations" value={tweaks.annotations} onChange={v => setTweak('annotations', v)} />
+        </TweakSection>
+        <TweakSection title="Notes">
+          <div style={{ fontFamily: 'Caveat, cursive', fontSize: 16, lineHeight: 1.3, color: 'var(--ink-2)' }}>
+            4 homepage directions are presented in parallel. Inner pages share a single design — same template will fan out to all 6 courses, 10 mastery, 10 conditions.
+          </div>
+        </TweakSection>
+      </TweaksPanel>
+    </div>
+  );
+}
+
+function Solo({ children }) {
+  return <div className="directions" data-cols="1">{children}</div>;
+}
+
+function HomePageView({ layout }) {
+  return (
+    <>
+      <div className="intro">
+        <div>
+          <div className="mono" style={{ color: 'var(--muted)' }}>WIREFRAME EXPLORATION · HOMEPAGE</div>
+          <h2>Four directions for the homepage.</h2>
+          <p>Each explores a different way to lead — editorial authority, an assessment funnel, a manifesto scroll, or a dense catalog. All four share the same building blocks (courses, mastery, conditions, mentor, alumni, exams) but order, weight, and tone differ.</p>
+          <p style={{ color: 'var(--muted)', fontSize: 15 }}>Pick favorite directions for any section and we'll merge them into a single hi-fi pass.</p>
+        </div>
+        <div className="meta-grid">
+          <div><b>Audience</b>Mixed — practitioners, learners, business</div>
+          <div><b>Primary CTA</b>Book Discovery Call</div>
+          <div><b>Tone</b>Premium / clinical (IOH-leaning)</div>
+          <div><b>Palette</b>Ink + paper · orange CTA</div>
+          <div><b>Type</b>Serif headlines + sans body (hi-fi)</div>
+          <div><b>Scope</b>Full site map sketched</div>
+        </div>
+      </div>
+      <div className="directions" data-cols={layout === 'grid' ? '2' : '1'}>
+        <HomeA />
+        <HomeB />
+        <HomeC />
+        <HomeD />
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+<style>
+.hide-annot .annotation, .hide-annot .note-row { display: none !important; }
+.density-tight .section { padding-top: 18px !important; padding-bottom: 18px !important; }
+.density-tight .wire-body .g-3, .density-tight .wire-body .g-4, .density-tight .wire-body .g-5 { gap: 8px; }
+</style>
+
+</body>
+</html>

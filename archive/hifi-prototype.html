@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EverHealthy — Hi-Fi Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="hifi.css" />
+<link rel="stylesheet" href="hifi-motion.css" />
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="hifi-components.jsx"></script>
+<script type="text/babel" src="hifi-home.jsx"></script>
+<script type="text/babel" src="hifi-home-extra.jsx"></script>
+<script type="text/babel" src="hifi-courses.jsx"></script>
+<script type="text/babel" src="hifi-rest.jsx"></script>
+<script src="hifi-motion.js" defer></script>
+
+<script type="text/babel" data-presets="react">
+const { useState: useStateRoot, useEffect: useEffectRoot } = React;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "#c4541e",
+  "primary": "#1f3b2c",
+  "headlineWeight": "400",
+  "density": "comfortable"
+}/*EDITMODE-END*/;
+
+const PAGES = [
+  { id: "home", name: "Home", c: "HiFiHome" },
+  { id: "courses", name: "Courses", c: "HiFiCoursesIndex" },
+  { id: "course", name: "Course Detail", c: "HiFiCourseDetail" },
+  { id: "mastery", name: "Mastery", c: "HiFiMasteryHub" },
+  { id: "conditions", name: "Specialisations", c: "HiFiConditions" },
+  { id: "condition", name: "Condition Detail", c: "HiFiConditionDetail" },
+  { id: "certification", name: "Certification", c: "HiFiCertification" },
+  { id: "about", name: "About / Team", c: "HiFiAbout" },
+  { id: "blog", name: "Blog", c: "HiFiBlog" },
+];
+
+function App() {
+  const [page, setPage] = useStateRoot("home");
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  useEffectRoot(() => {
+    document.documentElement.style.setProperty('--clay', tweaks.accent);
+    document.documentElement.style.setProperty('--forest', tweaks.primary);
+  }, [tweaks.accent, tweaks.primary]);
+
+  useEffectRoot(() => {
+    const headlines = document.querySelectorAll('.h-display, h1, h2, h3, h4');
+    headlines.forEach(h => h.style.fontWeight = tweaks.headlineWeight);
+  }, [tweaks.headlineWeight, page]);
+
+  // Re-init motion after each page mount
+  useEffectRoot(() => {
+    const t = setTimeout(() => { if (window.MOTION) window.MOTION.init(); }, 60);
+    // Reset scroll on page change
+    const c = document.querySelector('.canvas');
+    if (c) c.scrollTop = 0;
+    return () => clearTimeout(t);
+  }, [page]);
+
+  const Comp = window[PAGES.find(p => p.id === page).c];
+
+  return (
+    <div className="app">
+      <div className="toolbar">
+        <div className="brand">
+          <div className="brand-mark">e</div>
+          EverHealthy <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', marginLeft: 4 }}>· Hi-fi designs</span>
+        </div>
+        <span className="label">PAGE</span>
+        <div className="tabs">
+          {PAGES.map(p => (
+            <button key={p.id} className={`tab ${page === p.id ? 'active' : ''}`} onClick={() => setPage(p.id)}>{p.name}</button>
+          ))}
+        </div>
+        <span className="spacer"></span>
+        <span className="meta">v1.0 · HI-FI</span>
+      </div>
+
+      <div className="canvas">
+        {Comp ? <Comp /> : <div>Loading…</div>}
+      </div>
+
+      <TweaksPanel title="Tweaks">
+        <TweakSection title="Brand colors">
+          <TweakColor label="Accent (CTA)" value={tweaks.accent} onChange={v => setTweak('accent', v)} />
+          <TweakColor label="Primary (deep)" value={tweaks.primary} onChange={v => setTweak('primary', v)} />
+        </TweakSection>
+        <TweakSection title="Typography">
+          <TweakRadio label="Headline weight"
+            value={tweaks.headlineWeight}
+            options={[{label: "Light", value: "300"}, {label: "Regular", value: "400"}, {label: "Medium", value: "500"}]}
+            onChange={v => setTweak('headlineWeight', v)} />
+        </TweakSection>
+        <TweakSection title="Pages">
+          <div style={{ fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.4 }}>
+            All 9 page templates per the PDF sitemap. Course Detail template applies to all 6 courses; Condition Detail to all 10 specialisations; Mastery cards to all 10 deep-dives.
+          </div>
+        </TweakSection>
+      </TweaksPanel>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>
